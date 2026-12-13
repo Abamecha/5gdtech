@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5G Developer - Barnoota Teekinooloojii</title>
+  <meta name="description" content="5G Developer barattoota Oromoo fi Itoophiyaa hundaaf barnoota koodii, weebsaayitii fi teekinooloojii kenna.">
+  <style>
+    :root {
+      --green: #078930;
+      --yellow: #fcdd09;
+      --red: #da121a;
+      --dark: #0b1d12;
+      --light: #f6fbf7;
+      --text: #1b2a21;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--light);
+    }
+
+    /* Mataduree olii */
+    header {
+      background: var(--dark);
+      color: #fff;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 4px solid var(--yellow);
+    }
+    header h1 { font-size: 1.5rem; color: var(--yellow); letter-spacing: 1px; }
+    nav a {
+      color: #e8f5ec;
+      text-decoration: none;
+      margin-left: 1.5rem;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: 0.3s;
+    }
+    nav a:hover { color: var(--yellow); border-bottom-color: var(--yellow); }
+
+    /* Fuula jalqabaa */
+    .hero {
+      background: linear-gradient(135deg, var(--green) 0%, #04561b 60%, var(--dark) 100%);
+      color: #fff;
+      text-align: center;
+      padding: 6rem 1.5rem;
+      position: relative;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, var(--green) 33%, var(--yellow) 33% 66%, var(--red) 66%);
+    }
+    .hero h2 { font-size: 2.6rem; margin-bottom: 1rem; }
+    .hero p { max-width: 650px; margin: 0 auto 2rem; font-size: 1.15rem; color: #e8f5ec; }
+
+    /* Button */
+    .btn {
+      display: inline-block;
+      background: var(--yellow);
+      color: #1b1b1b;
+      padding: 0.85rem 2.2rem;
+      border-radius: 50px;
+      font-weight: bold;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn:hover { background: #e6c800; transform: translateY(-3px); }
+
+    /* Kutaalee */
+    section { padding: 4rem 1.5rem; max-width: 1100px; margin: 0 auto; }
+    section h3 {
+      font-size: 1.9rem;
+      text-align: center;
+      margin-bottom: 2rem;
+      color: var(--green);
+      position: relative;
+    }
+    section h3::after {
+      content: '';
+      display: block;
+      width: 70px; height: 4px;
+      background: var(--red);
+      margin: 0.6rem auto 0;
+      border-radius: 2px;
+    }
+
+    /* Kaardii koorsaa */
+    .courses { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 1.6rem;
+      border-top: 5px solid var(--green);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card:nth-child(3n+2) { border-top-color: var(--yellow); }
+    .card:nth-child(3n+3) { border-top-color: var(--red); }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 10px 24px rgba(0,0,0,0.15); }
+    .card h4 { color: var(--green); margin-bottom: 0.5rem; font-size: 1.2rem; }
+
+    /* Suuraa */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .gallery figure { overflow: hidden; border-radius: 14px; }
+    .gallery img { display: block; width: 100%; height: 200px; object-fit: cover; border-radius: 14px; transition: transform 0.3s; }
+    .gallery img:hover { transform: scale(1.04); }
+
+    /* Form */
+    form { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem; }
+    input, textarea, select {
+      padding: 0.85rem;
+      border: 2px solid #c8dccf;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fff;
+    }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--green); }
+    .hidden { display: none; }
+
+    /* Gara gadii */
+    footer {
+      background: var(--dark);
+      color: #a8c4b3;
+      text-align: center;
+      padding: 1.8rem;
+      border-top: 4px solid var(--red);
+    }
+
+    /* Bilbila */
+    @media (max-width: 600px) {
+      header { flex-direction: column; gap: 0.6rem; }
+      nav { text-align: center; }
+      nav a { margin: 0 0.6rem; }
+      .hero { padding: 4rem 1rem; }
+      .hero h2 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>5G Developer</h1>
+    <nav>
+      <a href="#home">Mana</a>
+      <a href="#courses">Koorsota</a>
+      <a href="#about">Waa'ee Keenya</a>
+      <a href="#students">Galmee</a>
+      <a href="#contact">Nu Qunnamaa</a>
+    </nav>
+  </header>
+
+  <div class="hero" id="home">
+    <h2>Teekinooloojii Barachuun Hojii Eegaali</h2>
+    <p>Kaampaanii 5G Developer barattoota Oromoo fi Itoophiyaa hundaaf barnoota koodii, weebsaayitii fi teekinooloojii kenna.</p>
+    <a href="#courses" class="btn">Koorsota Ilaali</a>
+  </div>
+
+  <section id="courses">
+    <h3>Koorsota Keenya</h3>
+    <div class="courses">
+      <div class="card">
+        <h4>HTML</h4>
+        <p>Bu'uura fuula weebsaayitii hojjechuu: mata-duree, keewwata, suuraa fi liinkii.</p>
+      </div>
+      <div class="card">
+        <h4>CSS</h4>
+        <p>Weebsaayitii bareedaa fi bilbila irrattis hojjetu hojjechuu: halluu, layout fi responsive design.</p>
+      </div>
+      <div class="card">
+        <h4>JavaScript</h4>
+        <p>Weebsaayitii sochii fi dhiyeessii qabu taasisuu: button, form fi interaction.</p>
+      </div>
+      <div class="card">
+        <h4>Python</h4>
+        <p>Afaan pirogiraamii salphaa fi humna guddaa qabu: data, AI fi automation.</p>
+      </div>
+      <div class="card">
+        <h4>Networking fi 5G</h4>
+        <p>Teekinooloojii networkii, 5G fi akkaataa interneetii hojjetu.</p>
+      </div>
+      <div class="card">
+        <h4>Mobile App</h4>
+        <p>Appii bilbilaa Android fi iOS irratti hojjechuu.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h3>Waa'ee Keenya</h3>
+    <p style="text-align:center;">5G Developer kaampaanii barnoota teekinooloojii dargaggoota hojii uumuuf deeggaru dha. Barattoonni keenya hojii dhugaa irratti shaakalu.</p>
+  </section>
+
+  <section id="gallery">
+    <h3>Suuraalee Barnootaa</h3>
+    <div class="gallery">
+      <figure><img src="/.netlify/images?url=/images/class1.jpg&w=800&fm=webp" alt="Kutaa barnootaa" loading="lazy" width="800" height="600"></figure>
+      <figure><img src="/.netlify/images?url=/images/class2.jpg&w=800&fm=webp" alt="Shaakala koodii" loading="lazy" width="800" height="600"></figure>
+      <figure><img src="/.netlify/images?url=/images/class3.jpg&w=800&fm=webp" alt="Eebba eebbisaa" loading="lazy" width="800" height="600"></figure>
+    </div>
+  </section>
+
+  <section id="students">
+    <h3>Galmee Barattootaa</h3>
+    <form name="students" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/galatoomi">
+      <input type="hidden" name="form-name" value="students">
+      <p class="hidden"><label>Bot: <input name="bot-field"></label></p>
+      <input type="text" name="fullname" placeholder="Maqaa guutuu" aria-label="Maqaa guutuu" required>
+      <input type="tel" name="phone" placeholder="Lakkoofsa bilbilaa" aria-label="Lakkoofsa bilbilaa" required>
+      <select name="course" aria-label="Koorsa" required>
+        <option value="">Koorsa filadhu</option>
+        <option>HTML</option>
+        <option>CSS</option>
+        <option>JavaScript</option>
+        <option>Python</option>
+        <option>Networking fi 5G</option>
+        <option>Mobile App</option>
+      </select>
+      <button type="submit" class="btn">Galmaa'i</button>
+    </form>
+  </section>
+
+  <section id="contact">
+    <h3>Nu Qunnamaa</h3>
+    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/galatoomi">
+      <input type="hidden" name="form-name" value="contact">
+      <p class="hidden"><label>Bot: <input name="bot-field"></label></p>
+      <input type="text" name="name" placeholder="Maqaa kee" aria-label="Maqaa kee" required>
+      <input type="email" name="email" placeholder="Imeelii kee" aria-label="Imeelii kee" required>
+      <textarea name="message" rows="4" placeholder="Ergaa kee" aria-label="Ergaa kee" required></textarea>
+      <button type="submit" class="btn">Ergi</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 5G Developer. Mirgi hundi eegameera.</p>
+  </footer>
+
+</body>
+</html>
